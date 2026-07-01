@@ -1,0 +1,5 @@
+Writer/
+dist/*.exe
+build/
+nfc_steam.spec
+games.json
