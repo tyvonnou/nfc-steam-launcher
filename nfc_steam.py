@@ -7,7 +7,7 @@ with open("games.json", "r", encoding="utf-8") as f:
     GAMES = json.load(f)
 
 reader = readers()[0]
-print("En attente d'une carte...")
+print("Waiting for a card...")
 
 current_uid = None
 
@@ -22,23 +22,22 @@ while True:
 
         uid_hex = ''.join(f'{x:02X}' for x in uid)
 
-        # 🟢 CARTE POSÉE (nouvelle détection)
+        # 🟢 CARD DETECTED (new detection)
         if current_uid is None:
             current_uid = uid_hex
-            print(f"Carte posée : {uid_hex}")
+            print(f"Card placed: {uid_hex}")
 
             if uid_hex in GAMES:
                 os.startfile(GAMES[uid_hex])
-                print("Jeu lancé")
+                print("Game launched")
 
-        # 🔵 CARTE TOUJOURS POSÉE → rien
-
+        # 🔵 CARD STILL PRESENT → no action
         time.sleep(0.5)
 
     except:
-        # 🔴 CARTE RETIRÉE
+        # 🔴 CARD REMOVED
         if current_uid is not None:
-            print(f"Carte retirée : {current_uid}")
-
+            print(f"Card removed: {current_uid}")
+            
         current_uid = None
         time.sleep(0.5)
