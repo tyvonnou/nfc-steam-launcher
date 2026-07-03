@@ -129,10 +129,11 @@ To automatically start the application when Windows starts:
 
 1. Open **Task Scheduler**.
 2. Create a new task.
-3. Set the trigger to **At startup**.
+3. Set the trigger to **At log on**.
 4. Add an action **Start a program**.
 5. Select the executable generated in the `dist` folder.
-6. Make sure Steam is set to launch automatically on startup. You can enable this in Steam settings under Interface → “Run Steam when my computer starts”.
+6. Set the `dist` folder in **Start in**.
+7. Make sure Steam is set to launch automatically on startup. You can enable this in Steam settings under Interface → “Run Steam when my computer starts”.
 
 The application will then run silently in the background and continuously monitor the NFC reader.
 
