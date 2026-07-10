@@ -10,6 +10,9 @@ reader = readers()[0]
 print("Waiting for a card...")
 
 current_uid = None
+last_played_uid = None
+last_no_card_time = None
+RESET_DELAY = 3 
 
 while True:
     try:
@@ -27,9 +30,10 @@ while True:
             current_uid = uid_hex
             print(f"Card placed: {uid_hex}")
 
-            if uid_hex in GAMES:
+            if uid_hex in GAMES and uid_hex != last_played_uid:
                 os.startfile(GAMES[uid_hex])
                 print("Game launched")
+                last_played_uid = uid_hex
 
         # 🔵 CARD STILL PRESENT → no action
         time.sleep(0.5)
@@ -38,6 +42,12 @@ while True:
         # 🔴 CARD REMOVED
         if current_uid is not None:
             print(f"Card removed: {current_uid}")
+            last_no_card_time = time.time()
             
         current_uid = None
+
+        if last_no_card_time and (time.time() - last_no_card_time) > RESET_DELAY:
+            last_played_uid = None
+            last_no_card_time =  None
+
         time.sleep(0.5)
