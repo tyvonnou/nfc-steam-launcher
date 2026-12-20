@@ -10,10 +10,10 @@ Each card's unique identifier (UID) is associated with a Steam application ID. W
 nfc-steam-launcher/
 │
 ├── nfc_steam.py        # Main application
-├── assets/        
-│   ├── cards/          # Some designs for NFC cards, ready to be printed    
+├── assets/            
 │   └── demo/           # Images for the README    
 ├── dist/
+│   ├── cards/          # Designs for NFC cards, ready to be printed
 │   └── games.json      # UID → Steam game mapping
 ├── requirements.txt
 └── README.md
