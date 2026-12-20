@@ -42,7 +42,7 @@ The NFC reader is integrated into the monitor stand for a clean desk setup.
 |------------|
  ![launch](assets/images/demo/4.jpg) |
 
-If the game is already installed (e.g. Helldivers 2), it launches instantly upon scanning the corresponding card.
+If the game is already installed, it launches instantly upon scanning the corresponding card.
 
 ### 🚀 Game not installed
 
@@ -50,7 +50,7 @@ If the game is already installed (e.g. Helldivers 2), it launches instantly upon
 |----------------|
 | ![install](assets/images/demo/3.jpg) |
 
-When a card is scanned and the game is not installed (e.g. Spider-Man Remastered), Steam automatically shows an installation prompt.
+When a card is scanned and the game is not installed, Steam automatically shows an installation prompt.
 
 
 ## 📦 Requirements
